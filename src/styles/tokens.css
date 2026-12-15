@@ -1,0 +1,98 @@
+:root {
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Table Baize & Surfaces */
+  --bg-table: #0b1715;
+  --bg-table-deep: #050b0a;
+  --bg-surface: rgba(14, 28, 25, 0.84);
+  --bg-surface-elevated: rgba(20, 39, 35, 0.94);
+  --bg-glass: rgba(10, 22, 20, 0.72);
+  --border-subtle: rgba(253, 251, 245, 0.11);
+  --border-strong: rgba(253, 251, 245, 0.22);
+
+  /* Ink */
+  --text-primary: #f7f5ef;
+  --text-secondary: #b6c4bf;
+  --text-muted: #7c9089;
+
+  /* Card Pigments */
+  --card-red: #e63946;
+  --card-red-deep: #b82330;
+  --card-red-glow: rgba(230, 57, 70, 0.38);
+
+  --card-blue: #2563eb;
+  --card-blue-deep: #1a47b8;
+  --card-blue-glow: rgba(37, 99, 235, 0.38);
+
+  --card-green: #0ea567;
+  --card-green-deep: #097c4c;
+  --card-green-glow: rgba(14, 165, 103, 0.38);
+
+  --card-yellow: #eab308;
+  --card-yellow-deep: #c49102;
+  --card-yellow-ink: #1c1402;
+  --card-yellow-glow: rgba(234, 179, 8, 0.38);
+
+  --card-wild: #16181f;
+  --card-wild-deep: #0c0d12;
+  --card-ivory: #fdfbf5;
+
+  /* Chaos Accents */
+  --accent-chaos: #ff6b35;
+  --accent-gold: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-success: #10b981;
+
+  /* Card Dimensions (Responsive) */
+  --card-w-xs: 34px;
+  --card-h-xs: 50px;
+  --card-w-sm: 52px;
+  --card-h-sm: 76px;
+  --card-w-md: 72px;
+  --card-h-md: 106px;
+  --card-w-lg: 84px;
+  --card-h-lg: 124px;
+
+  /* Shadows */
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-card-lift: 0 16px 28px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(253, 251, 245, 0.9);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --card-w-xs: 38px;
+    --card-h-xs: 56px;
+    --card-w-sm: 60px;
+    --card-h-sm: 88px;
+    --card-w-md: 86px;
+    --card-h-md: 126px;
+    --card-w-lg: 100px;
+    --card-h-lg: 148px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --card-w-xs: 42px;
+    --card-h-xs: 62px;
+    --card-w-sm: 66px;
+    --card-h-sm: 96px;
+    --card-w-md: 96px;
+    --card-h-md: 140px;
+    --card-w-lg: 112px;
+    --card-h-lg: 164px;
+  }
+}

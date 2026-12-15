@@ -1,0 +1,128 @@
+.hand-dock {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.hand-dock__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 8px;
+  min-height: 44px;
+}
+
+.hand-dock__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hand-dock__turn-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 11, 10, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hand-dock__turn-pill--my-turn {
+  background: rgba(234, 179, 8, 0.18);
+  border-color: var(--card-yellow);
+  color: #fde68a;
+}
+
+.hand-dock__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hand-dock__pass-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.hand-dock__uno-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--card-red), var(--accent-chaos));
+  color: #fdfbf5;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px rgba(230, 57, 70, 0.45);
+}
+
+.hand-dock__uno-btn--pulse {
+  animation: pulseGlow 1.15s ease-in-out infinite;
+}
+
+.hand-dock__uno-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+  animation: none;
+}
+
+.hand-rail-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.hand-rail {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 28px 16px 8px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hand-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.hand-rail--scrollable {
+  justify-content: flex-start;
+  padding-left: 20px;
+  padding-right: 28px;
+}
+
+.hand-rail__item {
+  position: relative;
+  transition: transform 180ms var(--ease-spring);
+}
+
+.hand-rail__item:not(:first-child) {
+  margin-left: var(--hand-overlap, -22px);
+}
+
+.hand-rail__item--playable:hover {
+  z-index: 30 !important;
+}
+
+@media (min-width: 640px) {
+  .hand-rail {
+    padding: 32px 24px 10px;
+  }
+}

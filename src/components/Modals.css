@@ -1,0 +1,304 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 10, 9, 0.78);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-modal);
+  color: var(--text-primary);
+}
+
+.modal-card__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.modal-card__subtitle {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Color Picker Wheel */
+.color-wheel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.color-wheel__btn {
+  min-height: 82px;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fdfbf5;
+  border: 3px solid rgba(253, 251, 245, 0.72);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 140ms var(--ease-spring);
+}
+
+.color-wheel__btn:hover {
+  transform: scale(1.04);
+}
+
+.color-wheel__btn--red {
+  background: linear-gradient(155deg, #f24b58, var(--card-red-deep));
+}
+
+.color-wheel__btn--blue {
+  background: linear-gradient(155deg, #3b82f6, var(--card-blue-deep));
+}
+
+.color-wheel__btn--green {
+  background: linear-gradient(155deg, #18c27b, var(--card-green-deep));
+}
+
+.color-wheel__btn--yellow {
+  background: linear-gradient(155deg, #facc15, var(--card-yellow-deep));
+  color: var(--card-yellow-ink);
+}
+
+.color-wheel__key {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.modal-cancel-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Pass Handoff */
+.handoff-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: radial-gradient(circle at 50% 45%, #122b26 0%, #050b0a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 16px;
+}
+
+.handoff-overlay__avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(234, 179, 8, 0.16);
+  border: 2px solid var(--card-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3rem;
+}
+
+.handoff-overlay__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.handoff-overlay__hint {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 34ch;
+  font-size: 0.95rem;
+}
+
+.handoff-overlay__btn {
+  min-height: 52px;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--card-yellow), #f97316);
+  color: #161102;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Victory Modal */
+.victory-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 59;
+}
+
+.victory-confetti__piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation: confettiFall 2.8s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.25;
+  }
+}
+
+.victory-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.victory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(5, 11, 10, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.victory-row--winner {
+  border-color: var(--card-yellow);
+  background: rgba(234, 179, 8, 0.14);
+}
+
+.victory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.victory-stat {
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+.victory-stat__val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--card-yellow);
+}
+
+.victory-stat__lbl {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.victory-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.victory-btn {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.victory-btn--primary {
+  background: linear-gradient(135deg, var(--card-yellow), #f97316);
+  color: #161102;
+}
+
+.victory-btn--secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Rules Guide */
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.rules-list__item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(5, 11, 10, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.rules-list__item strong {
+  color: var(--text-primary);
+}
