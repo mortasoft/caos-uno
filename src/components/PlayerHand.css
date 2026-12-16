@@ -87,15 +87,47 @@
   width: 100%;
 }
 
+.hand-rail-wrap::before,
+.hand-rail-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.hand-rail-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-table-deep) 15%, transparent);
+}
+
+.hand-rail-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-table-deep) 15%, transparent);
+}
+
+.hand-rail-wrap--fade-left::before {
+  opacity: 0.92;
+}
+
+.hand-rail-wrap--fade-right::after {
+  opacity: 0.92;
+}
+
 .hand-rail {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 28px 16px 8px;
+  padding: 36px 16px 14px;
   overflow-x: auto;
   overflow-y: visible;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  perspective: 700px;
 }
 
 .hand-rail::-webkit-scrollbar {
@@ -110,6 +142,7 @@
 
 .hand-rail__item {
   position: relative;
+  transform-origin: bottom center;
   transition: transform 180ms var(--ease-spring);
 }
 
@@ -117,12 +150,19 @@
   margin-left: var(--hand-overlap, -22px);
 }
 
-.hand-rail__item--playable:hover {
-  z-index: 30 !important;
+.hand-rail__item--new {
+  animation: cardDealIn 340ms var(--ease-spring) backwards;
+  animation-delay: var(--deal-delay, 0ms);
+}
+
+@media (hover: hover) {
+  .hand-rail__item--playable:hover {
+    z-index: 40 !important;
+  }
 }
 
 @media (min-width: 640px) {
   .hand-rail {
-    padding: 32px 24px 10px;
+    padding: 38px 24px 16px;
   }
 }

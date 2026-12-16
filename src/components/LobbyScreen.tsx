@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
   Bot,
+  Eye,
   Flame,
   Globe,
   Layers,
   LogIn,
+  Palette,
   Play,
   Plus,
   RefreshCw,
@@ -14,15 +16,18 @@ import {
   Zap,
 } from 'lucide-react';
 import type { AIDifficulty, ChaosRules, GameMode, LobbyConfig } from '../types/game';
+import { TABLE_THEMES, type VisualPrefs } from '../utils/visualPrefs';
 import { UnoCard } from './UnoCard';
 import './LobbyScreen.css';
 
 interface LobbyScreenProps {
   config: LobbyConfig;
+  visualPrefs: VisualPrefs;
   initialRoomCode?: string;
   onlineError?: string | null;
   isConnecting?: boolean;
   onChange: (next: LobbyConfig) => void;
+  onChangeVisualPrefs: (next: VisualPrefs) => void;
   onStart: () => void;
   onCreateRoom: () => void;
   onJoinRoom: (code: string) => void;
@@ -65,10 +70,12 @@ const CHAOS_RULES_META: RuleMeta[] = [
 
 export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   config,
+  visualPrefs,
   initialRoomCode = '',
   onlineError = null,
   isConnecting = false,
   onChange,
+  onChangeVisualPrefs,
   onStart,
   onCreateRoom,
   onJoinRoom,
@@ -146,10 +153,75 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   };
 
   const activeCount = Object.values(config.rules).filter(Boolean).length;
+  const activePreset =
+    !config.rules.stackDraw &&
+    !config.rules.drawUntilPlayable &&
+    !config.rules.zeroSwapHands &&
+    !config.rules.speedMode
+      ? 'classic'
+      : config.rules.stackDraw &&
+          config.rules.drawUntilPlayable &&
+          config.rules.zeroSwapHands &&
+          config.rules.speedMode
+        ? 'chaos'
+        : config.rules.stackDraw &&
+            !config.rules.drawUntilPlayable &&
+            !config.rules.zeroSwapHands &&
+            config.rules.speedMode
+          ? 'lightning'
+          : null;
 
   return (
     <div className="lobby tabletop-bg">
       <div className="lobby__container">
+        {/* Appearance & Accessibility Bar */}
+        <div className="lobby__prefs-bar" aria-label="Personalización visual">
+          <div className="lobby__theme-group">
+            <span className="lobby__prefs-label">
+              <Palette size={14} /> Tapete
+            </span>
+            <div className="lobby__theme-pills">
+              {TABLE_THEMES.map((theme) => {
+                const active = visualPrefs.tableTheme === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    className={`lobby__theme-pill ${active ? 'lobby__theme-pill--active' : ''}`}
+                    onClick={() =>
+                      onChangeVisualPrefs({ ...visualPrefs, tableTheme: theme.id })
+                    }
+                  >
+                    <span
+                      className="lobby__theme-dot"
+                      style={{ background: theme.swatch, borderColor: theme.accent }}
+                    />
+                    {theme.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={visualPrefs.colorblindMode}
+            className={`lobby__cb-btn ${
+              visualPrefs.colorblindMode ? 'lobby__cb-btn--active' : ''
+            }`}
+            onClick={() =>
+              onChangeVisualPrefs({
+                ...visualPrefs,
+                colorblindMode: !visualPrefs.colorblindMode,
+              })
+            }
+          >
+            <Eye size={14} />
+            <span>Modo daltónico (◆●▲■)</span>
+          </button>
+        </div>
+
         <header className="lobby__hero">
           <div className="lobby__brand">
             <span className="lobby__eyebrow">
@@ -165,30 +237,35 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
           </div>
 
           <div className="lobby__fan" aria-hidden="true">
+            <div className="lobby__fan-glow" />
             <div
-              className="lobby__fan-card"
+              className="lobby__fan-card lobby__fan-card--1"
               style={{ transform: 'translateX(-34px) rotate(-18deg)' }}
             >
               <UnoCard
                 size="sm"
+                colorblindMode={visualPrefs.colorblindMode}
+                chaosZero={config.rules.zeroSwapHands}
                 card={{ id: 'demo-1', color: 'blue', value: '0', angle: 0 }}
               />
             </div>
             <div
-              className="lobby__fan-card"
+              className="lobby__fan-card lobby__fan-card--2"
               style={{ transform: 'translateX(-14px) rotate(-4deg)' }}
             >
               <UnoCard
                 size="sm"
+                colorblindMode={visualPrefs.colorblindMode}
                 card={{ id: 'demo-2', color: 'red', value: 'draw2', angle: 0 }}
               />
             </div>
             <div
-              className="lobby__fan-card"
+              className="lobby__fan-card lobby__fan-card--3"
               style={{ transform: 'translateX(8px) rotate(14deg)' }}
             >
               <UnoCard
                 size="sm"
+                colorblindMode={visualPrefs.colorblindMode}
                 card={{ id: 'demo-3', color: 'wild', value: 'wild4', angle: 0 }}
               />
             </div>
@@ -355,21 +432,27 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               <div className="lobby__presets">
                 <button
                   type="button"
-                  className="lobby__preset-btn"
+                  className={`lobby__preset-btn ${
+                    activePreset === 'classic' ? 'lobby__preset-btn--selected' : ''
+                  }`}
                   onClick={() => applyPreset('classic')}
                 >
                   Clásico
                 </button>
                 <button
                   type="button"
-                  className="lobby__preset-btn"
+                  className={`lobby__preset-btn ${
+                    activePreset === 'lightning' ? 'lobby__preset-btn--selected' : ''
+                  }`}
                   onClick={() => applyPreset('lightning')}
                 >
                   Relámpago
                 </button>
                 <button
                   type="button"
-                  className="lobby__preset-btn lobby__preset-btn--chaos"
+                  className={`lobby__preset-btn lobby__preset-btn--chaos ${
+                    activePreset === 'chaos' ? 'lobby__preset-btn--chaos-selected' : ''
+                  }`}
                   onClick={() => applyPreset('chaos')}
                 >
                   Caos Total

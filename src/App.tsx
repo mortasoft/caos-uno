@@ -19,6 +19,11 @@ import {
 import { useMultiplayerRoom } from './hooks/useMultiplayerRoom';
 import type { Card, CardColor, GameState, LobbyConfig } from './types/game';
 import { sound } from './utils/sound';
+import {
+  loadVisualPrefs,
+  saveVisualPrefs,
+  type VisualPrefs,
+} from './utils/visualPrefs';
 
 const TURN_LIMIT_MS = 7000;
 
@@ -45,12 +50,19 @@ const DEFAULT_LOBBY: LobbyConfig = {
 
 export function App() {
   const [config, setConfig] = useState<LobbyConfig>(DEFAULT_LOBBY);
+  const [visualPrefs, setVisualPrefs] = useState<VisualPrefs>(() => loadVisualPrefs());
   const [localGame, setLocalGame] = useState<GameState | null>(null);
   const [pendingWildCard, setPendingWildCard] = useState<Card | null>(null);
   const [showRulesModal, setShowRulesModal] = useState(false);
   const [muted, setMuted] = useState(false);
   const [timeLeftMs, setTimeLeftMs] = useState(TURN_LIMIT_MS);
   const lastSoundEventId = useRef<number | null>(null);
+
+  useEffect(() => {
+    saveVisualPrefs(visualPrefs);
+    document.documentElement.dataset.theme = visualPrefs.tableTheme;
+    document.documentElement.dataset.colorblind = visualPrefs.colorblindMode ? 'true' : 'false';
+  }, [visualPrefs]);
 
   const mp = useMultiplayerRoom();
   const isOnlineActive = Boolean(mp.room && mp.onlineGame);
@@ -334,6 +346,8 @@ export function App() {
           timeLeftMs={timeLeftMs}
           maxTurnMs={TURN_LIMIT_MS}
           muted={muted}
+          visualPrefs={visualPrefs}
+          onChangeVisualPrefs={setVisualPrefs}
           onToggleMute={handleToggleMute}
           onTogglePause={() =>
             setLocalGame((curr) => (curr ? togglePause(curr) : curr))
@@ -370,6 +384,7 @@ export function App() {
 
         {pendingWildCard && (
           <ColorPickerModal
+            colorblindMode={visualPrefs.colorblindMode}
             onSelect={handleWildColorSelect}
             onCancel={() => setPendingWildCard(null)}
           />
@@ -408,10 +423,12 @@ export function App() {
   return (
     <LobbyScreen
       config={config}
+      visualPrefs={visualPrefs}
       initialRoomCode={INITIAL_ROOM_CODE}
       onlineError={mp.error}
       isConnecting={mp.connectionStatus === 'connecting'}
       onChange={setConfig}
+      onChangeVisualPrefs={setVisualPrefs}
       onStart={startLocalGame}
       onCreateRoom={() => mp.createRoom(config.playerNames[0] ?? 'Anfitrión', config.rules)}
       onJoinRoom={(code) => mp.joinRoom(code, config.playerNames[0] ?? 'Jugador')}

@@ -3,9 +3,11 @@
   width: var(--card-w-md);
   height: var(--card-h-md);
   border-radius: var(--radius-md);
-  background: var(--card-ivory);
+  background: linear-gradient(160deg, #fffdf8 0%, var(--card-ivory) 55%, #ece5d5 100%);
   padding: 4px;
-  box-shadow: var(--shadow-card);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
   user-select: none;
   flex-shrink: 0;
   transition:
@@ -53,6 +55,9 @@
   align-items: center;
   justify-content: center;
   color: #fdfbf5;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.28);
 }
 
 .uno-card--xs .uno-card__face {
@@ -64,19 +69,19 @@
 }
 
 .uno-card--red .uno-card__face {
-  background: linear-gradient(155deg, #f24b58 0%, var(--card-red) 55%, var(--card-red-deep) 100%);
+  background: linear-gradient(155deg, #f45260 0%, var(--card-red) 55%, var(--card-red-deep) 100%);
 }
 
 .uno-card--blue .uno-card__face {
-  background: linear-gradient(155deg, #3b82f6 0%, var(--card-blue) 55%, var(--card-blue-deep) 100%);
+  background: linear-gradient(155deg, #4b90ff 0%, var(--card-blue) 55%, var(--card-blue-deep) 100%);
 }
 
 .uno-card--green .uno-card__face {
-  background: linear-gradient(155deg, #18c27b 0%, var(--card-green) 55%, var(--card-green-deep) 100%);
+  background: linear-gradient(155deg, #1fd185 0%, var(--card-green) 55%, var(--card-green-deep) 100%);
 }
 
 .uno-card--yellow .uno-card__face {
-  background: linear-gradient(155deg, #facc15 0%, var(--card-yellow) 55%, var(--card-yellow-deep) 100%);
+  background: linear-gradient(155deg, #fde047 0%, var(--card-yellow) 55%, var(--card-yellow-deep) 100%);
   color: var(--card-yellow-ink);
 }
 
@@ -85,9 +90,84 @@
   color: #fdfbf5;
 }
 
+/* Holographic Foil Shimmer for Wilds */
+.uno-card--wild .uno-card__face::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(230, 57, 70, 0.28) 32%,
+    rgba(234, 179, 8, 0.28) 46%,
+    rgba(14, 165, 103, 0.28) 60%,
+    rgba(37, 99, 235, 0.32) 74%,
+    transparent 88%
+  );
+  background-size: 220% 220%;
+  animation: holoShift 4.5s ease-in-out infinite;
+  opacity: 0.65;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.uno-card--wild:hover .uno-card__face::before {
+  opacity: 0.95;
+}
+
+/* Card Back Pattern */
 .uno-card--back .uno-card__face {
   background: radial-gradient(circle at 30% 25%, #232736 0%, #12141c 75%);
   color: #fdfbf5;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 107, 53, 0.36),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.uno-card__back-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(253, 251, 245, 0.24) 0px,
+      rgba(253, 251, 245, 0.24) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 107, 53, 0.24) 0px,
+      rgba(255, 107, 53, 0.24) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+/* Specular Laminated Sheen */
+.uno-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0) 52%
+  );
+  transition: opacity 180ms ease;
+}
+
+.uno-card--interactive:hover .uno-card__sheen {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.14) 34%,
+    rgba(255, 255, 255, 0) 58%
+  );
 }
 
 .uno-card__oval {
@@ -95,13 +175,13 @@
   width: 82%;
   height: 70%;
   border-radius: 50%;
-  border: 2.5px solid rgba(253, 251, 245, 0.34);
+  border: 2.5px solid rgba(253, 251, 245, 0.36);
   transform: rotate(-18deg);
   pointer-events: none;
 }
 
 .uno-card--yellow .uno-card__oval {
-  border-color: rgba(28, 20, 2, 0.22);
+  border-color: rgba(28, 20, 2, 0.24);
 }
 
 .uno-card--xs .uno-card__oval {
@@ -110,12 +190,17 @@
 
 .uno-card__corner {
   position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.78rem;
   line-height: 1;
   letter-spacing: -0.02em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
 }
 
 .uno-card--yellow .uno-card__corner {
@@ -133,8 +218,18 @@
   transform: rotate(180deg);
 }
 
+.uno-card__cb-suit {
+  font-size: 0.58rem;
+  line-height: 1;
+  opacity: 0.92;
+}
+
 .uno-card--sm .uno-card__corner {
   font-size: 0.65rem;
+}
+
+.uno-card--sm .uno-card__cb-suit {
+  font-size: 0.5rem;
 }
 
 .uno-card--lg .uno-card__corner {
@@ -152,7 +247,7 @@
 
 .uno-card__center {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,7 +255,7 @@
   font-weight: 800;
   font-size: 2.05rem;
   line-height: 1;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.34);
 }
 
 .uno-card--yellow .uno-card__center {
@@ -183,7 +278,7 @@
 
 .uno-card__back-badge {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.78rem;
@@ -193,7 +288,7 @@
   background: linear-gradient(135deg, var(--card-red), var(--accent-chaos));
   color: #fdfbf5;
   transform: rotate(-16deg);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
 }
 
 .uno-card--xs .uno-card__back-badge {
@@ -206,6 +301,45 @@
   padding: 3px 6px;
 }
 
+/* Chaos Visual Cues */
+.uno-card__zero-pip {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(5, 11, 10, 0.52);
+  border: 1px solid rgba(253, 251, 245, 0.55);
+  color: #fdfbf5;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uno-card--sm .uno-card__zero-pip {
+  width: 13px;
+  height: 13px;
+  font-size: 0.52rem;
+}
+
+.uno-card--chaos-zero {
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1.5px rgba(56, 189, 248, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+.uno-card--stack-threat {
+  box-shadow:
+    0 12px 24px rgba(230, 57, 70, 0.55),
+    0 0 0 2px #ff6b35,
+    0 0 16px rgba(255, 107, 53, 0.65);
+}
+
 /* Interactive States */
 .uno-card--interactive {
   cursor: pointer;
@@ -215,14 +349,21 @@
   transform: translateY(-12px);
   box-shadow:
     0 12px 22px rgba(0, 0, 0, 0.52),
-    0 0 0 2px rgba(253, 251, 245, 0.9);
+    0 0 0 2px rgba(253, 251, 245, 0.92);
+}
+
+.uno-card--playable.uno-card--stack-threat {
+  box-shadow:
+    0 12px 24px rgba(230, 57, 70, 0.58),
+    0 0 0 2px #ff9a73,
+    0 0 18px rgba(255, 107, 53, 0.7);
 }
 
 @media (hover: hover) {
   .uno-card--playable:hover {
-    transform: translateY(-22px) scale(1.05);
+    transform: translateY(-22px) scale(1.06);
     box-shadow: var(--shadow-card-lift);
-    z-index: 30 !important;
+    z-index: 40 !important;
   }
 }
 
@@ -238,6 +379,6 @@
 .uno-card--highlighted {
   box-shadow:
     0 0 0 3px var(--card-yellow),
-    0 14px 26px rgba(234, 179, 8, 0.45);
+    0 14px 26px rgba(234, 179, 8, 0.5);
   transform: translateY(-18px);
 }

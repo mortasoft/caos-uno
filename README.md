@@ -23,3 +23,26 @@ npm test         # Pruebas unitarias y de integración WebSocket
 npm run build    # Compilar TypeScript y generar dist/
 npm start        # Servidor de producción (dist/ + /ws)
 ```
+
+## 🐳 Docker y Docker Compose
+
+### Desarrollo con hot reload (Vite en `http://localhost:5180`)
+```bash
+cp .env.example .env
+docker compose -f docker-compose.dev.yml up --build
+```
+
+### Producción (build en `dist/` servido por `server/index.ts`)
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+Accede a `http://localhost:3001` (`APP_PORT` en `.env`). El contenedor sirve el frontend y el WebSocket `/ws`.
+
+### Producción detrás de Reverse Proxy (Nginx Proxy Manager)
+`docker-compose.prod.yml` expone el servicio en el puerto interno `3001` dentro de la red externa `npm-network`:
+```bash
+docker network inspect npm-network >/dev/null 2>&1 || docker network create npm-network
+docker compose -f docker-compose.prod.yml up -d --build
+```
+En Nginx Proxy Manager, apunta al host `caos-uno` puerto `3001` y activa **Websockets Support**.

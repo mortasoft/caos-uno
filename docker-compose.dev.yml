@@ -1,0 +1,20 @@
+services:
+  uno:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: caos-uno-dev
+    init: true
+    ports:
+      - "${VITE_PORT:-5180}:5173"
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./src:/usr/src/app/src
+      - ./server:/usr/src/app/server
+      - ./index.html:/usr/src/app/index.html:ro
+      - ./vite.config.ts:/usr/src/app/vite.config.ts:ro
+      - ./tsconfig.json:/usr/src/app/tsconfig.json:ro
+      - /usr/src/app/node_modules
+    command: npm run dev -- --host 0.0.0.0 --port 5173

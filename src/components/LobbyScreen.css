@@ -19,7 +19,98 @@
   max-width: 960px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
+}
+
+.lobby__prefs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+}
+
+.lobby__theme-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lobby__prefs-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.lobby__theme-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lobby__theme-pill {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 150ms ease;
+}
+
+.lobby__theme-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.lobby__theme-pill--active {
+  background: rgba(234, 179, 8, 0.16);
+  border-color: var(--card-yellow);
+  color: #fde68a;
+}
+
+.lobby__theme-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid;
+}
+
+.lobby__cb-btn {
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 150ms ease;
+}
+
+.lobby__cb-btn--active {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #a7f3d0;
 }
 
 .lobby__hero {
@@ -76,8 +167,8 @@
 .lobby__fan {
   display: none;
   position: relative;
-  width: 150px;
-  height: 112px;
+  width: 164px;
+  height: 120px;
   flex-shrink: 0;
 }
 
@@ -87,11 +178,41 @@
   }
 }
 
+.lobby__fan-glow {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.28) 0%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
 .lobby__fan-card {
   position: absolute;
-  top: 8px;
-  right: 12px;
+  top: 12px;
+  right: 16px;
   transform-origin: bottom center;
+  transition: transform 240ms var(--ease-spring);
+}
+
+.lobby__fan-card--1 {
+  animation: heroCardFloat 4.2s ease-in-out infinite;
+}
+.lobby__fan-card--2 {
+  animation: heroCardFloat 4.2s ease-in-out 0.6s infinite;
+}
+.lobby__fan-card--3 {
+  animation: heroCardFloat 4.2s ease-in-out 1.2s infinite;
+}
+
+.lobby__fan:hover .lobby__fan-card--1 {
+  transform: translateX(-46px) rotate(-24deg) !important;
+}
+.lobby__fan:hover .lobby__fan-card--2 {
+  transform: translateX(-14px) translateY(-6px) rotate(-3deg) !important;
+}
+.lobby__fan:hover .lobby__fan-card--3 {
+  transform: translateX(18px) rotate(20deg) !important;
 }
 
 .lobby__grid {
@@ -244,9 +365,22 @@
   color: var(--text-primary);
 }
 
+.lobby__preset-btn--selected {
+  background: rgba(234, 179, 8, 0.18);
+  border-color: var(--card-yellow);
+  color: #fde68a;
+}
+
 .lobby__preset-btn--chaos {
   border-color: rgba(255, 107, 53, 0.45);
   color: #ffab8b;
+}
+
+.lobby__preset-btn--chaos-selected {
+  background: linear-gradient(135deg, var(--card-red), var(--accent-chaos));
+  border-color: transparent;
+  color: #fdfbf5;
+  box-shadow: 0 4px 14px rgba(255, 107, 53, 0.38);
 }
 
 /* Rule Cards */
